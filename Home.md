@@ -2,7 +2,7 @@ This fork includes [pull request #1294](https://github.com/OpenRefine/OpenRefine
 
 ## rationale
 
-* the "old" cross function expects normalized data (one key per cell). If you have multiple key values in one cell you need to split them first in multiple rows before you apply cross (and join results afterwards). This can be quite "expensive" if you work with bigger datasets.
+* the original cross function expects normalized data (one foreign key per cell in base column). If you have multiple key values in one cell you need to split them first in multiple rows before you apply cross (and join results afterwards). This can be quite "expensive" if you work with bigger datasets.
 * the extended cross function in this repository integrates the split and may provide a massive performance gain for this special use case
 * see (long) discussion in [issue #1289](https://github.com/OpenRefine/OpenRefine/issues/1289)
 
