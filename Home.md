@@ -4,22 +4,27 @@ This fork includes [pull request #1294](https://github.com/OpenRefine/OpenRefine
 
 * the "old" cross function expects normalized data (one key per cell). If you have multiple key values in one cell you need to split them first in multiple rows before you apply cross (and join results afterwards). This can be quite "expensive" if you work with bigger datasets.
 * the extended cross function in this repository integrates the split and may provide a massive performance gain for this special use case
-* see (long) discussion in [issue #1294](https://github.com/OpenRefine/OpenRefine/issues/1289)
+* see (long) discussion in [issue #1289](https://github.com/OpenRefine/OpenRefine/issues/1289)
 
 ## install
 
 clone this git repository
-`git clone https://github.com/felixlohmeier/OpenRefine.git`
+
+    git clone https://github.com/felixlohmeier/OpenRefine.git
 
 on Windows, type:
-`refine build`
-`refine`
+
+    refine build
+    refine
 
 on MacOSX or **nix, type:
-`./refine build`
-`./refine`
+
+    ./refine build
+    ./refine
 
 see also: https://github.com/OpenRefine/OpenRefine/wiki/Get-Development-Version
+
+precompiled sources for linux are available in https://github.com/opencultureconsulting/openrefine-batch/tree/master/src ("...with-pr-1294")
 
 ## example data
 
