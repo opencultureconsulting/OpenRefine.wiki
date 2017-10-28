@@ -1,5 +1,11 @@
 This fork includes [pull request #1294](https://github.com/OpenRefine/OpenRefine/pull/1294) from @claussni to extend cross (). The cross function now accepts a 4th parameter defining a regular expression separator for splitting multi-value field values when joining projects.
 
+## rationale
+
+* the "old" cross function expects normalized data (one key per cell). If you have multiple key values in one cell you need to split them first in multiple rows before you apply cross (and join results afterwards). This can be quite "expensive" if you work with bigger datasets.
+* the extended cross function in this repository integrates the split and may provide a massive performance gain for this special use case
+* see (long) discussion in [issue #1294](https://github.com/OpenRefine/OpenRefine/issues/1289)
+
 ## install
 
 clone this git repository
@@ -14,6 +20,14 @@ on MacOSX or **nix, type:
 `./refine`
 
 see also: https://github.com/OpenRefine/OpenRefine/wiki/Get-Development-Version
+
+## example data
+
+* download and unzip example data from https://github.com/OpenRefine/OpenRefine/files/1422100/example-data-1289.zip
+* create project "My Address Book" from My-Address-Book.csv
+* create project "christmas gifts" from christmas-gifts.csv
+* open project "christmas gift", select function "add column based on this column..." on column "friend"
+* try the expressions below
 
 ## usage
 
