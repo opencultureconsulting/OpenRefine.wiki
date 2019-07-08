@@ -24,22 +24,75 @@ on MacOSX or **nix, type:
 
 see also: https://github.com/OpenRefine/OpenRefine/wiki/Get-Development-Version
 
-precompiled sources for linux are available in https://github.com/opencultureconsulting/openrefine-batch/tree/master/src ("...with-pr-1294")
+precompiled sources for linux are available in [releases](https://github.com/opencultureconsulting/OpenRefine/releases/)
 
 ## example data
 
 * download and unzip example data from https://github.com/OpenRefine/OpenRefine/files/1422100/example-data-1289.zip
 * create project "My Address Book" from My-Address-Book.csv
 * create project "christmas gifts" from christmas-gifts.csv
-* open project "christmas gift", select function "add column based on this column..." on column "friend"
+* open project "christmas gifts", select function "add column based on this column..." on column "recipient"
 * try the expressions below
 
 ## usage
 
-Example for splitting multi-value field values in from column and extract more than one value from the results:
+Example 1 for splitting multi-value field values in from column and extract more than one value from the results:
 
-`forEach(value.cross("My Address Book", "friend", ","),r,forNonBlank(r.cells["address"].value,v,v,"")).join("|")`
+```
+forEach(
+    value.cross(
+        "My Address Book",
+        "friend",
+        ","
+    ),
+    r,
+    forNonBlank(
+        r.cells["address"].value,
+        v,
+        v,
+        ""
+    )
+).join("|")
+```
 
-Example for splitting multi-value field values in from column, extract only the first value from the results and return a custom string if there is a match in foreign key ("friend") but no value in target column ("address"):
+Example 2 for splitting multi-value field values in from column, extract only the first value from the results and return a custom string if there is a match in foreign key ("friend") but no value in target column ("address"):
 
-`forEach(value.split(","),v,forNonBlank(v.cross("My Address Book", "friend", ",")[0].cells["address"].value,x,x,"!")).join("|")`
+```
+forEach(
+    value.split(","),
+    v,
+    forNonBlank(
+        v.cross(
+            "My Address Book",
+            "friend",
+            ","
+        )[0].cells["address"].value,
+        x,
+        x,
+        "!"
+    )
+).join("|")
+```
+
+Example 3 for splitting multi-value field values in from column, extract more than one value from the results (join with ",") and return a custom string if there is a match in foreign key ("friend") but no value in target column ("address"):
+
+```
+forEach(
+    value.split(","),
+    v,
+    forEach(
+        v.cross(
+            "My Address Book",
+            "friend",
+            ","
+        ),
+        r,
+        forNonBlank(
+            r.cells["address"].value,
+            x,
+            x,
+            "!"
+        )
+    ).join(",")
+).join("|")
+```
