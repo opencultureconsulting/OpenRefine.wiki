@@ -24,7 +24,7 @@ on MacOSX or **nix, type:
 
 see also: https://github.com/OpenRefine/OpenRefine/wiki/Get-Development-Version
 
-precompiled sources for linux are available in [releases](https://github.com/opencultureconsulting/OpenRefine/releases/)
+precompiled linux kit is available in [releases](https://github.com/opencultureconsulting/OpenRefine/releases/)
 
 ## example data
 
