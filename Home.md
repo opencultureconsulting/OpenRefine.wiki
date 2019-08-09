@@ -26,15 +26,15 @@ see also: https://github.com/OpenRefine/OpenRefine/wiki/Get-Development-Version
 
 precompiled linux kit is available in [releases](https://github.com/opencultureconsulting/OpenRefine/releases/)
 
-## example data
+## usage
+
+example data
 
 * download and unzip example data from https://github.com/OpenRefine/OpenRefine/files/1422100/example-data-1289.zip
 * create project "My Address Book" from My-Address-Book.csv
 * create project "christmas gifts" from christmas-gifts.csv
 * open project "christmas gifts", select function "add column based on this column..." on column "recipient"
 * try the expressions below
-
-## usage
 
 Example 1 for splitting multi-value field values in from column and extract more than one value from the results:
 
