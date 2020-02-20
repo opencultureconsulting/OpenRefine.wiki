@@ -1,5 +1,7 @@
 This fork includes [pull request #1294](https://github.com/OpenRefine/OpenRefine/pull/1294) from @claussni to extend cross (). The cross function now accepts a 4th parameter defining a regular expression separator for splitting multi-value field values when joining projects.
 
+**WARNING: This fork will not be maintained and the code is not compatible with OpenRefine >= 3. There is another solution available for the following use case that works with newer versions of OpenRefine. See [this comment](https://github.com/OpenRefine/OpenRefine/issues/2234#issuecomment-589297488) and this [gist with Jython code](https://gist.github.com/felixlohmeier/a5a893190e4aa8e26091664908d04e20)**
+
 ## rationale
 
 * the original cross function expects normalized data (one foreign key per cell in base column). If you have multiple key values in one cell you need to split them first in multiple rows before you apply cross (and join results afterwards). This can be quite "expensive" if you work with bigger datasets.
